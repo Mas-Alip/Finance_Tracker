@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>Finance Tracker</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Aplikasi Pencatatan Keuangan</p>
+          <h1>Finance Tracker</h1>
+        </div>
+        <div class="header-actions">
+          <button id="export-backup-button" class="backup-button">Export Backup</button>
+          <button id="import-backup-button" class="backup-button">Import Backup</button>
+          <button id="export-excel-button" class="backup-button">Export Excel</button>
+          <button id="export-pdf-button" class="backup-button">Export PDF</button>
+          <input type="file" id="backup-file-input" accept=".json" hidden />
+        </div>
+      </header>
+
+      <main>
+        <section class="dashboard-cards" aria-label="Dashboard keuangan">
+          <article class="card card-balance">
+            <p>Saldo Saat Ini</p>
+            <strong id="current-balance">Rp 0</strong>
+          </article>
+          <article class="card card-income">
+            <p>Total Pemasukan</p>
+            <strong id="total-income">Rp 0</strong>
+          </article>
+          <article class="card card-expense">
+            <p>Total Pengeluaran</p>
+            <strong id="total-expense">Rp 0</strong>
+          </article>
+        </section>
+
+        <section class="filter-section">
+          <h2>Filter Transaksi</h2>
+          <div class="form-grid">
+            <label for="filter-month">Filter Bulan</label>
+            <select id="filter-month">
+              <option value="">Semua Bulan</option>
+            </select>
+
+            <label for="filter-type">Jenis Transaksi</label>
+            <select id="filter-type">
+              <option value="">Semua</option>
+              <option value="pemasukan">Pemasukan</option>
+              <option value="pengeluaran">Pengeluaran</option>
+            </select>
+
+            <label for="search-keyword">Cari Transaksi</label>
+            <input type="search" id="search-keyword" placeholder="Cari kategori atau keterangan" />
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>Tambah Transaksi</h2>
+          <form id="transaction-form" novalidate>
+            <div class="form-grid">
+              <label for="tanggal">Tanggal<span aria-hidden="true">*</span></label>
+              <input type="date" id="tanggal" name="tanggal" required />
+
+              <label for="jenis">Jenis Transaksi<span aria-hidden="true">*</span></label>
+              <select id="jenis" name="jenis" required>
+                <option value="">Pilih jenis</option>
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+              </select>
+
+              <label for="kategori">Kategori<span aria-hidden="true">*</span></label>
+              <input type="text" id="kategori" name="kategori" placeholder="Contoh: gaji, makan" required />
+
+              <label for="nominal">Nominal<span aria-hidden="true">*</span></label>
+              <input type="number" id="nominal" name="nominal" placeholder="0" min="1" step="1" required />
+            </div>
+
+            <label for="keterangan">Keterangan</label>
+            <textarea id="keterangan" name="keterangan" rows="3" placeholder="Opsional"></textarea>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-button">Simpan Transaksi</button>
+              <button type="button" id="cancel-edit" class="action-button" hidden>Batal Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="table-section">
+          <h2>Riwayat Transaksi</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Jenis</th>
+                  <th>Kategori</th>
+                  <th>Nominal</th>
+                  <th>Keterangan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="transaction-table">
+                <tr>
+                  <td colspan="6" class="empty-row">Belum ada transaksi.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chart-section">
+          <h2>Analitik Keuangan</h2>
+          <div class="chart-grid">
+            <article class="card chart-card">
+              <canvas id="income-expense-chart" aria-label="Grafik pemasukan vs pengeluaran" role="img"></canvas>
+            </article>
+            <article class="card chart-card">
+              <canvas id="expense-distribution-chart" aria-label="Grafik distribusi pengeluaran" role="img"></canvas>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
